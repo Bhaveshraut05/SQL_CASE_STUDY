@@ -1,0 +1,166 @@
+=================================================================
+  SQL DATA ANALYSIS CASE STUDY — QUERY RESULTS
+  Bhavesh Raut | SQLite 3.45
+=================================================================
+
+-- Q1. How many customers, orders, and products do we have?
+-----------------------------------------------------------------
+  total_customers  total_orders  total_products  total_line_items
+  ---------------  ------------  --------------  ----------------
+  30               65            25              126             
+  (1 row)
+
+-- Q2. Order status breakdown
+-----------------------------------------------------------------
+  order_status  order_count  pct 
+  ------------  -----------  ----
+  Delivered     60           92.3
+  Returned      2            3.1 
+  Cancelled     2            3.1 
+  Pending       1            1.5 
+  (4 rows)
+
+-- Q3. Customers by region and segment
+-----------------------------------------------------------------
+  region  segment      customer_count
+  ------  -----------  --------------
+  East    Consumer     3             
+  East    Home Office  1             
+  North   Consumer     8             
+  North   Corporate    4             
+  North   Home Office  1             
+  South   Corporate    4             
+  South   Consumer     2             
+  West    Home Office  4             
+  West    Consumer     2             
+  West    Corporate    1             
+  (10 rows)
+
+-- Q4. Product list with category info
+-----------------------------------------------------------------
+  product_id  product_name  category_name  sub_category  unit_price  cost_price  margin_pct
+  ----------  ------------  -------------  ------------  ----------  ----------  ----------
+  (0 rows)
+
+-- Q5. Total revenue and profit (overall business health)
+-----------------------------------------------------------------
+  delivered_orders  total_revenue  total_profit  profit_margin_pct
+  ----------------  -------------  ------------  -----------------
+  61                1648722.0      340972.0      20.7             
+  (1 row)
+
+-- Q6. Revenue and profit by category
+-----------------------------------------------------------------
+  category_name  orders  revenue  profit  margin_pct
+  -------------  ------  -------  ------  ----------
+  (0 rows)
+
+-- Q7. Revenue by region (which geography drives the most business?)
+-----------------------------------------------------------------
+  region  orders  unique_customers  revenue   avg_order_value
+  ------  ------  ----------------  --------  ---------------
+  North   20      12                612415.0  30621.0        
+  South   19      6                 548770.0  28883.0        
+  West    17      7                 385952.0  22703.0        
+  East    5       3                 101585.0  20317.0        
+  (4 rows)
+
+-- Q8. Revenue by customer segment (Consumer vs Corporate vs Home Office)
+-----------------------------------------------------------------
+  segment      total_orders  total_revenue  avg_order_value
+  -----------  ------------  -------------  ---------------
+  Corporate    26            1022020.0      39308.0        
+  Consumer     25            429592.0       17184.0        
+  Home Office  10            197110.0       19711.0        
+  (3 rows)
+
+-- Q9. Top 10 customers by total revenue
+-----------------------------------------------------------------
+  customer_name    city        segment      order_count  lifetime_revenue
+  ---------------  ----------  -----------  -----------  ----------------
+  Suresh Rao       Bengaluru   Corporate    6            292310.0        
+  Priya Sharma     Delhi       Corporate    5            272720.0        
+  Rajesh Kumar     Mumbai      Consumer     6            204110.0        
+  Ritika Malhotra  Noida       Corporate    2            102590.0        
+  Sneha Joshi      Pune        Home Office  3            94330.0         
+  Sandeep Kumar    Gurgaon     Corporate    2            91820.0         
+  Lakshmi Menon    Coimbatore  Corporate    2            83240.0         
+  Kavita Reddy     Hyderabad   Corporate    4            63815.0         
+  Preeti Arora     Ludhiana    Corporate    1            51100.0         
+  Ramesh Iyer      Chennai     Consumer     3            46150.0         
+  (10 rows)
+
+-- Q10. Customers who have never placed a second order (one-time buyers)
+-----------------------------------------------------------------
+  customer_name     city                segment      order_count
+  ----------------  ------------------  -----------  -----------
+  Ajay Bhatt        Dehradun            Consumer     1          
+  Anjali Desai      Nashik              Home Office  1          
+  Arun Mishra       Lucknow             Consumer     1          
+  Asha Tiwari       Bhopal              Home Office  1          
+  Dinesh Choudhary  Jodhpur             Consumer     1          
+  Girish Nayak      Bhubaneswar         Consumer     1          
+  Meena Verma       Chandigarh          Consumer     1          
+  Neha Kulkarni     Nagpur              Corporate    1          
+  Praveen Pillai    Thiruvananthapuram  Consumer     1          
+  Preeti Arora      Ludhiana            Corporate    1          
+  Rohit Bansal      Amritsar            Consumer     1          
+  Shweta Saxena     Agra                Consumer     1          
+  Tarun Ghosh       Asansol             Consumer     1          
+  (13 rows)
+
+-- Q11. Repeat customers (ordered 3 or more times)
+-----------------------------------------------------------------
+  customer_name    city       region  total_orders  first_order  last_order
+  ---------------  ---------  ------  ------------  -----------  ----------
+  Suresh Rao       Bengaluru  South   6             2022-03-11   2023-12-28
+  Rajesh Kumar     Mumbai     West    6             2022-01-12   2023-12-18
+  Priya Sharma     Delhi      North   5             2022-01-18   2023-08-25
+  Kavita Reddy     Hyderabad  South   4             2022-02-28   2023-11-23
+  Ritika Malhotra  Noida      North   3             2022-06-25   2023-10-20
+  Sneha Joshi      Pune       West    3             2022-04-03   2023-07-01
+  Ramesh Iyer      Chennai    South   3             2022-02-14   2023-08-03
+  Deepa Nair       Kochi      South   3             2022-06-02   2023-11-12
+  Ankit Mehta      Ahmedabad  West    3             2022-02-05   2023-06-08
+  (9 rows)
+
+-- Q12. Top 10 products by revenue
+-----------------------------------------------------------------
+  product_name  category_name  sub_category  units_sold  revenue
+  ------------  -------------  ------------  ----------  -------
+  (0 rows)
+
+-- Q13. Sub-category profit margin analysis
+-----------------------------------------------------------------
+  category_name  sub_category  orders  revenue  profit  margin_pct
+  -------------  ------------  ------  -------  ------  ----------
+  (0 rows)
+
+-- Q14. Impact of discounts on profit
+-----------------------------------------------------------------
+  discount_band     line_items  avg_discount_pct  total_profit
+  ----------------  ----------  ----------------  ------------
+  0% - No Discount  72          0.0               141430.0    
+  1-10% Discount    41          6.9               196437.0    
+  11-20% Discount   7           17.1              3105.0      
+  (3 rows)
+
+-- Q15. Monthly order count and revenue (2022 vs 2023 comparison)
+-----------------------------------------------------------------
+  ERROR: no such function: date_format
+
+-- Q16. Quarterly revenue comparison: 2022 vs 2023
+-----------------------------------------------------------------
+  ERROR: no such function: date_format
+
+-- Q17. Ship mode usage and average delivery time
+-----------------------------------------------------------------
+  ERROR: no such function: DATEDIFF
+
+-- Q18. Customers at risk of churn (last order was 6+ months ago)
+-----------------------------------------------------------------
+  ERROR: no such function: DATEDIFF
+
+=================================================================
+  END OF RESULTS
+=================================================================

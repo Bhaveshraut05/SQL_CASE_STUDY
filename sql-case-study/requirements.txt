@@ -1,0 +1,8 @@
+# No external packages required.
+# This project uses only Python's built-in sqlite3 module.
+#
+# Python version: 3.8+
+# SQLite version: 3.35+ (bundled with Python)
+#
+# Optional - if you want to view the .db file visually:
+#   DB Browser for SQLite: https://sqlitebrowser.org (free)
